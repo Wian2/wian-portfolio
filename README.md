@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Portfolio
 
-## Getting Started
+I am building this site to introduce myself as a Junior Full-Stack Software Developer and show my work to potential employers. It is also my final portfolio project for ITPROG26/FT.
 
-First, run the development server:
+**Deployment URL:** [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Repository:** [https://github.com/Wian2/wian-portfolio](https://github.com/Wian2/wian-portfolio)
+
+## Plan
+
+I want visitors to understand who I am, the kind of role I am looking for, and what I can do from the work I show here. I am keeping the project list to work I can verify; I will add other projects when I have their real details and links.
+
+The site is planned around these pages:
+
+| Route | What I want it to show |
+| --- | --- |
+| `/` | A short introduction, my target role, and featured work |
+| `/about` | More about me and the kind of work I want to do |
+| `/projects` | Projects I have confirmed and can show |
+| `/projects/[slug]` | A case study: the problem, my role, the stack, screenshots, links, outcome, and what I would do next |
+| `/skills` | Skills linked to evidence from my own work |
+| `/contact` | How to reach me and, later, a working contact form |
+| `/cv` | My CV and a download link |
+| `/admin` | A future private area for editing project content |
+
+My rough layout is:
+
+```text
+Shared header and navigation
+
+Home: introduction and target role | profile and links
+      featured project and link to its case study
+
+Other pages: about | projects and case studies | skills | contact | CV
+
+Shared footer
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On a phone, the content should stack into a single column and the links should remain easy to use. Each project case study should use real details and evidence rather than invented outcomes or sample links.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The W32 wireframes are in [`docs/`](./docs/):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Home page wireframe](./docs/wireframe-home.svg)
+- [Projects page wireframe](./docs/wireframe-projects.svg)
+- [Contact page wireframe](./docs/wireframe-contact.svg)
 
-## Learn More
+## Current status
 
-To learn more about Next.js, take a look at the following resources:
+The local project has the main routes, shared layout, and an initial case-study structure. It is still a skeleton, not the finished full-stack portfolio:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- The project list currently contains the portfolio project only.
+- Supabase, authentication, and owner-only row-level security are not implemented.
+- `/admin` is a public placeholder, not a protected admin area.
+- The contact form does not submit messages yet. Email is available on the Contact page.
+- The CV download is a temporary text file, not my final CV.
+- I do not have a LinkedIn profile yet.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The deployment URL above currently serves the original Next.js starter page, not this local version. I need to deploy the current changes and check the deployed pages before using the URL as my portfolio submission.
 
-## Deploy on Vercel
+## Built with
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Vercel (deployment target)
+- Supabase is planned for project data, authentication, and contact submissions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Run locally
+
+You will need Node.js and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+To check or run a production build:
+
+```bash
+npm run lint
+npm run build
+npm run start
+```
+
+Run `npm run start` after `npm run build`.
+
+## Configuration and secrets
+
+The current skeleton does not need environment variables. Local environment files are ignored by Git. I will not commit secrets; when I add Supabase, I will document the required variable names and set their values in local or Vercel settings.
+
+## Deployment
+
+This is a Next.js project intended for Vercel. Before I call the deployment ready, I need to:
+
+1. Run `npm run lint` and `npm run build`.
+2. Deploy the reviewed changes to the Vercel project.
+3. Check the main pages on desktop and phone sizes.
+4. Replace draft content and verify project links and the final CV download.
+5. Confirm the deployment uses the intended production branch and environment settings.
+
+## AI-use disclosure
+
+I used AI assistance to analyze the project brief and rubric, plan the site structure, draft initial copy, and help scaffold and review parts of the code and documentation. I am responsible for checking the work, understanding the code, and replacing draft content with accurate personal details.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="820" viewBox="0 0 1000 820" role="img" aria-labelledby="title description">
+  <title id="title">Projects page low-fidelity wireframe</title>
+  <desc id="description">Projects page plan with shared navigation, a page heading, project cards containing a project image, title, summary, technologies, and links, followed by a footer.</desc>
+  <defs>
+    <style>
+      .page { fill: #f8fafc; }
+      .box { fill: #fff; stroke: #334155; stroke-width: 2; }
+      .soft { fill: #e2e8f0; stroke: #64748b; stroke-width: 1.5; }
+      .line { stroke: #94a3b8; stroke-width: 2; }
+      .label { fill: #0f172a; font: 16px Arial, sans-serif; }
+      .small { fill: #475569; font: 13px Arial, sans-serif; }
+      .heading { fill: #0f172a; font: bold 22px Arial, sans-serif; }
+      .title { fill: #0f172a; font: bold 28px Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect class="page" width="1000" height="820"/>
+  <text class="title" x="40" y="42">Projects page wireframe</text>
+  <text class="small" x="40" y="66">Low-fidelity desktop layout · cards stack on narrow screens</text>
+
+  <rect class="box" x="40" y="92" width="920" height="66" rx="8"/>
+  <text class="heading" x="64" y="132">Wian</text>
+  <text class="label" x="462" y="131">About</text>
+  <text class="label" x="544" y="131">Projects</text>
+  <text class="label" x="642" y="131">Skills</text>
+  <text class="label" x="714" y="131">Contact</text>
+  <text class="label" x="816" y="131">CV</text>
+
+  <text class="small" x="40" y="208">PROJECTS</text>
+  <text class="title" x="40" y="250">Selected work and case studies</text>
+  <line class="line" x1="40" y1="272" x2="720" y2="272"/>
+
+  <rect class="box" x="40" y="306" width="440" height="214" rx="12"/>
+  <rect class="soft" x="60" y="326" width="146" height="174" rx="6"/>
+  <text class="small" x="92" y="418">Project image</text>
+  <text class="heading" x="226" y="354">Project title</text>
+  <line class="line" x1="226" y1="374" x2="450" y2="374"/>
+  <line class="line" x1="226" y1="394" x2="440" y2="394"/>
+  <line class="line" x1="226" y1="414" x2="420" y2="414"/>
+  <text class="small" x="226" y="446">Technology tags</text>
+  <rect class="soft" x="226" y="462" width="132" height="36" rx="18"/>
+  <text class="small" x="248" y="485">Read case study</text>
+
+  <rect class="box" x="520" y="306" width="440" height="214" rx="12"/>
+  <rect class="soft" x="540" y="326" width="146" height="174" rx="6"/>
+  <text class="small" x="572" y="418">Project image</text>
+  <text class="heading" x="706" y="354">Project title</text>
+  <line class="line" x1="706" y1="374" x2="930" y2="374"/>
+  <line class="line" x1="706" y1="394" x2="920" y2="394"/>
+  <line class="line" x1="706" y1="414" x2="900" y2="414"/>
+  <text class="small" x="706" y="446">Technology tags</text>
+  <rect class="soft" x="706" y="462" width="132" height="36" rx="18"/>
+  <text class="small" x="728" y="485">Read case study</text>
+
+  <rect class="box" x="40" y="544" width="440" height="214" rx="12"/>
+  <rect class="soft" x="60" y="564" width="146" height="174" rx="6"/>
+  <text class="small" x="92" y="656">Project image</text>
+  <text class="heading" x="226" y="592">Project title</text>
+  <line class="line" x1="226" y1="612" x2="450" y2="612"/>
+  <line class="line" x1="226" y1="632" x2="440" y2="632"/>
+  <line class="line" x1="226" y1="652" x2="420" y2="652"/>
+  <text class="small" x="226" y="684">Technology tags</text>
+  <rect class="soft" x="226" y="700" width="132" height="36" rx="18"/>
+  <text class="small" x="248" y="723">Read case study</text>
+
+  <rect class="box" x="520" y="544" width="440" height="214" rx="12"/>
+  <text class="small" x="544" y="578">Only show this card when there is another real project</text>
+  <text class="small" x="544" y="602">with verified content and links.</text>
+
+  <rect class="box" x="40" y="778" width="920" height="32" rx="8"/>
+  <text class="small" x="64" y="800">Footer · copyright · key links</text>
+</svg>
