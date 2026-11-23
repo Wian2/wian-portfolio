@@ -55,7 +55,7 @@ The local project has the main routes, shared layout, and an initial case-study 
 - The CV download is a temporary text file, not my final CV.
 - I do not have a LinkedIn profile yet.
 
-The deployment URL above currently serves the original Next.js starter page, not this local version. I need to deploy the current changes and check the deployed pages before using the URL as my portfolio submission.
+The deployment URL above now serves this portfolio skeleton. I deployed it on 23 November 2026 and checked that the home, About, Projects, and Contact pages load. The project is still in progress; several required features and final content remain to be completed.
 
 ## Built with
 
@@ -93,13 +93,12 @@ The current skeleton does not need environment variables. Local environment file
 
 ## Deployment
 
-This is a Next.js project intended for Vercel. Before I call the deployment ready, I need to:
+This is a Next.js project deployed on Vercel. Before I treat it as a final portfolio submission, I still need to:
 
 1. Run `npm run lint` and `npm run build`.
-2. Deploy the reviewed changes to the Vercel project.
-3. Check the main pages on desktop and phone sizes.
-4. Replace draft content and verify project links and the final CV download.
-5. Confirm the deployment uses the intended production branch and environment settings.
+2. Check the main pages on desktop and phone sizes.
+3. Replace draft content and verify project links and the final CV download.
+4. Confirm the deployment uses the intended production branch and environment settings.
 
 ## AI-use disclosure
 
