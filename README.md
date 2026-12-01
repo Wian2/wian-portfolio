@@ -105,6 +105,10 @@ The [projects migration](./supabase/migrations/20261126170900_create_projects_ta
 
 I verified that the `projects` table has the expected columns, RLS is enabled, anonymous users have read but no write table privileges, and the four policies allow public reads of published projects and owner-only project management. Signed in as the portfolio owner, I added, edited, and deleted an unpublished test entry through `/admin`. Using the public key without an authenticated session, I confirmed a published project could be read and an update was rejected with PostgreSQL permission code `42501`; I then confirmed the temporary test entry was removed. The public Projects page currently reports that there are no published projects. Contact-message storage is separate and is not included in this migration.
 
+### W33 reflection
+
+I created a `projects` table for project details, links, images, publication status, and display order, and enabled row-level security. Its policies allow visitors to read published projects while restricting writes to my owner account. Using the public key without an authenticated session, I confirmed a published test project could be read but an update was denied with PostgreSQL permission code `42501`. I also added and edited a temporary project through `/admin`, then deleted it and confirmed it was removed.
+
 ## Deployment
 
 This is a Next.js project deployed on Vercel. The latest production deployment is Ready, and `npm run lint` and `npm run build` have passed. Before I treat the site as my final portfolio, I still need to:
