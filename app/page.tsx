@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { profile, projects } from "@/app/data/portfolio";
+import { profile } from "@/app/data/portfolio";
+import { ProjectGrid } from "@/app/projects/project-grid";
 
 export default function HomePage() {
   return (
@@ -50,25 +51,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {projects.map((project) => (
-            <article key={project.slug} className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6">
-              <p className="text-sm uppercase tracking-[0.2em] text-sky-300">Case study</p>
-              <h3 className="mt-4 text-2xl font-semibold text-white">{project.title}</h3>
-              <p className="mt-4 text-slate-300">{project.summary}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.stack.slice(0, 3).map((tech) => (
-                  <span key={tech} className="rounded-full border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-200">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <Link href={`/projects/${project.slug}`} className="mt-6 inline-flex rounded-full border border-slate-600 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-400 hover:text-white">
-                Read more
-              </Link>
-            </article>
-          ))}
-        </div>
+        <ProjectGrid />
       </section>
     </main>
   );
