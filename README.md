@@ -21,7 +21,7 @@ The site is planned around these pages:
 | `/skills` | Skills linked to evidence from my own work |
 | `/contact` | How to reach me and, later, a working contact form |
 | `/cv` | My CV and a download link |
-| `/admin` | A future private area for editing project content |
+| `/admin` | A private area for the portfolio owner to manage project content |
 
 My rough layout is:
 
@@ -46,15 +46,15 @@ The W32 wireframes are in [`docs/`](./docs/):
 
 ## Current status
 
-The local project has the main routes, shared layout, and an initial case-study structure. It is still in progress:
+The project has the main routes, shared layout, and an initial case-study structure. It is still in progress:
 
-- The project table and owner-only row-level security are set up in Supabase. The Projects page, case-study pages, and `/admin` now use Supabase. Local owner sign-in and project management have been tested; Vercel environment settings and deployment remain.
+- The project table and owner-only row-level security are set up in Supabase. The Projects page, case-study pages, and `/admin` use Supabase. Local owner sign-in and project management have been tested.
 - `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. The projects table has no published entries yet, so the public list is currently empty.
 - The contact form does not submit messages yet. Email is available on the Contact page.
 - The CV download is a temporary text file, not my final CV.
 - I do not have a LinkedIn profile yet.
 
-The deployment URL above still serves the earlier portfolio skeleton. I deployed it on 23 November 2026 and checked that the home, About, Projects, and Contact pages load. The newer Supabase integration is local only and has not been deployed.
+The deployment URL above now serves the Supabase integration. The production deployment from commit `5afe27a` is Ready; I checked that the home, Projects, admin sign-in, case-study, and sitemap routes respond. The Projects page shows its empty state because no published projects have been added.
 
 ## Built with
 
@@ -88,7 +88,7 @@ Run `npm run start` after `npm run build`.
 
 ## Configuration and secrets
 
-The app needs these public Supabase settings in `.env.local` for local development and in the Vercel project settings for deployment. They are configured locally; Vercel still needs them:
+The app needs these public Supabase settings in `.env.local` for local development and in the Vercel project settings for deployment. Both are configured locally and for the Vercel Production environment:
 
 ```text
 NEXT_PUBLIC_SUPABASE_URL=
@@ -107,12 +107,10 @@ I verified that the `projects` table has the expected columns, RLS is enabled, a
 
 ## Deployment
 
-This is a Next.js project deployed on Vercel. Before I treat it as a final portfolio submission, I still need to:
+This is a Next.js project deployed on Vercel. The latest production deployment is Ready, and `npm run lint` and `npm run build` have passed. Before I treat the site as my final portfolio, I still need to:
 
-1. Run `npm run lint` and `npm run build`.
-2. Check the main pages on desktop and phone sizes.
-3. Replace draft content and verify project links and the final CV download.
-4. Confirm the deployment uses the intended production branch and environment settings.
+1. Check the main pages on desktop and phone sizes.
+2. Replace draft content and verify project links and the final CV download.
 
 ## AI-use disclosure
 
