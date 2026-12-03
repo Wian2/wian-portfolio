@@ -17,19 +17,25 @@ export default function SkillsPage() {
 
         <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {skills.map((skill) => (
-            <a
+            <article
               key={skill.name}
-              href={skill.evidence}
-              target="_blank"
-              rel="noreferrer"
               className="rounded-2xl border border-subtle-border bg-surface-muted p-5 transition hover:border-accent hover:bg-surface"
             >
               <div className="flex items-center justify-between gap-4">
                 <h2 className="text-lg font-semibold text-heading">{skill.name}</h2>
-                <span className="text-accent">↗</span>
+                <span aria-hidden="true" className="text-accent">↗</span>
               </div>
-              <p className="mt-2 text-sm text-muted-copy">Evidence link</p>
-            </a>
+              <p className="mt-2 text-sm leading-6 text-muted-copy">{skill.detail}</p>
+              <a
+                href={skill.evidence}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                {skill.evidenceLabel}
+                <span className="sr-only"> for {skill.name} (opens in a new tab)</span>
+              </a>
+            </article>
           ))}
         </div>
 
