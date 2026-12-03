@@ -14,7 +14,7 @@ export async function generateMetadata({
 
   return createPageMetadata(
     `${projectName} Case Study`,
-    `Explore the ${projectName} project case study from Wian's portfolio.`,
+    `Explore the ${projectName} project case study from Wian Brits' portfolio.`,
     `/projects/${slug}`,
   );
 }

@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/app/lib/seo";
 
 export const metadata = createPageMetadata(
   "Contact",
-  "Get in touch with Wian about product, frontend, and full-stack development opportunities.",
+  "Get in touch with Wian Brits about product, frontend, and full-stack development opportunities.",
   "/contact",
 );
 

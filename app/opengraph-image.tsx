@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { profile } from "@/app/data/portfolio";
 
-export const alt = "Wian | Junior Full-Stack Software Developer";
+export const alt = `${profile.name} | Junior Full-Stack Software Developer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,7 +40,7 @@ export default function Image() {
             letterSpacing: "-0.04em",
           }}
         >
-          Wian
+          {profile.name}
         </div>
         <div
           style={{

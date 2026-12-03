@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/app/lib/seo";
 
 export const metadata = createPageMetadata(
   "Projects",
-  "Explore Wian's project case studies and product work.",
+  "Explore Wian Brits' project case studies and product work.",
   "/projects",
 );
 

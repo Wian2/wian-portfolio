@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/app/lib/seo";
 
 export const metadata = createPageMetadata(
   "Skills",
-  "Explore Wian's web development skills and evidence from portfolio projects.",
+  "Explore Wian Brits' web development skills and evidence from portfolio projects.",
   "/skills",
 );
 

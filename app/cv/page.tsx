@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/app/lib/seo";
 
 export const metadata = createPageMetadata(
   "CV",
-  "View Wian's curriculum vitae and download a copy.",
+  "View Wian Brits' curriculum vitae and download a copy.",
   "/cv",
 );
 

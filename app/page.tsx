@@ -6,7 +6,7 @@ import { ProjectGrid } from "@/app/projects/project-grid";
 
 export const metadata: Metadata = createPageMetadata(
   "Home",
-  "Explore Wian's portfolio, selected projects, development skills, and contact details.",
+  "Explore Wian Brits' portfolio, selected projects, development skills, and contact details.",
   "/",
 );
 

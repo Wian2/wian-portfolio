@@ -42,6 +42,10 @@ On a phone, the content should stack into a single column and the links should r
 
 The site defaults to a dark theme: Deep Slate (`#0F172A`) background, Slate 800 (`#1E293B`) cards with Slate 700 borders, white headings, Slate 300 body copy, and Emerald (`#10B981`) primary actions with dark text. Visitors can switch to a light theme (`#F8FAFC` background, white cards, Slate 200 borders, Slate 900 headings, Slate 700 body copy) using the header toggle. The preference is saved in the browser; Emerald links and white-text buttons use the darker `#047857` shade in light mode for accessible contrast.
 
+### W32 reflection
+
+I am aiming for a Junior Full-Stack Software Developer role. I chose a dark slate palette with emerald accents and simple navigation so visitors can focus on the project work. A classmate suggested that I use my full name, Wian Brits, instead of just Wian. I accepted that feedback and updated the site header and profile card to show my full name.
+
 The W32 wireframes are in [`docs/`](./docs/):
 
 - [Home page wireframe](./docs/wireframe-home.svg)

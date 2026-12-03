@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { profile } from "@/app/data/portfolio";
 
-const siteName = "Wian Portfolio";
+const siteName = `${profile.name} Portfolio`;
 
 export function createPageMetadata(
   title: string,
@@ -25,7 +26,7 @@ export function createPageMetadata(
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "Wian Portfolio",
+          alt: `${profile.name} Portfolio`,
         },
       ],
     },

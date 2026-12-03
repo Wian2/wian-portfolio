@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { profile } from "@/app/data/portfolio";
 import { SiteFooter, SiteHeader } from "@/app/components/site-shell";
 import "./globals.css";
 
@@ -17,35 +18,35 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://wian-portfolio.vercel.app"),
   title: {
-    default: "Wian | Junior Full-Stack Software Developer",
-    template: "%s | Wian Portfolio",
+    default: `${profile.name} | Junior Full-Stack Software Developer`,
+    template: `%s | ${profile.name} Portfolio`,
   },
   description:
-    "The portfolio of Wian, a Junior Full-Stack Software Developer, featuring project work, skills, and contact details.",
+    `The portfolio of ${profile.name}, a Junior Full-Stack Software Developer, featuring project work, skills, and contact details.`,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Wian | Junior Full-Stack Software Developer",
+    title: `${profile.name} | Junior Full-Stack Software Developer`,
     description:
-      "The portfolio of Wian, a Junior Full-Stack Software Developer.",
+      `The portfolio of ${profile.name}, a Junior Full-Stack Software Developer.`,
     type: "website",
     url: "https://wian-portfolio.vercel.app",
-    siteName: "Wian Portfolio",
+    siteName: `${profile.name} Portfolio`,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Wian | Junior Full-Stack Software Developer",
+        alt: `${profile.name} | Junior Full-Stack Software Developer`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wian | Junior Full-Stack Software Developer",
+    title: `${profile.name} | Junior Full-Stack Software Developer`,
     description:
-      "The portfolio of Wian, a Junior Full-Stack Software Developer.",
+      `The portfolio of ${profile.name}, a Junior Full-Stack Software Developer.`,
     images: ["/opengraph-image"],
   },
 };

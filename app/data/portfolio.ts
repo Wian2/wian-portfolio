@@ -46,7 +46,7 @@ export const skills = [
 ];
 
 export const profile = {
-  name: "Wian",
+  name: "Wian Brits",
   title: "Junior Full-Stack Software Developer",
   location: "South Africa",
   bio:
