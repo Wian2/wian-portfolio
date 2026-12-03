@@ -113,15 +113,27 @@ I verified that the `projects` table has the expected columns, RLS is enabled, a
 
 I created a `projects` table for project details, links, images, publication status, and display order, and enabled row-level security. Its policies allow visitors to read published projects while restricting writes to my owner account. Using the public anon key without an authenticated session, I confirmed a published temporary project could be read, while separate INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I deleted the temporary published row; I later published my portfolio capstone as the first permanent project entry.
 
+### W34 reflection
+
+I wrote my portfolio case study for potential employers and the people assessing my final project. I cut speculative sample projects and kept the project entries to work I can describe accurately, including limitations that remain unverified. My three entries and evidence-linked Skills page are live, but the entries do not yet have screenshots that satisfy the milestone's screenshot requirement. I will add appropriate screenshots when I have evidence approved and suitable for public use.
+
 ### W35 contact form progress
 
 The separate [contact-message migration](./supabase/migrations/20261201124500_create_contact_messages_table.sql) has been applied in the Supabase SQL Editor. Its RLS policy allows anonymous inserts and restricts reads to my configured Auth user; anonymous read, update, and delete attempts were rejected with PostgreSQL permission code `42501`. In a SQL transaction using the authenticated role and owner UUID claim, I verified that the owner can read a test message and another authenticated UUID cannot; I then removed the test message.
 
 The Contact form inserts messages using the public anon key and uses a hidden `website` honeypot; a filled honeypot receives a generic confirmation without being stored. I tested normal and honeypot submissions locally, then verified the database contained no test rows. On production, the live honeypot returned its generic confirmation, and a controlled normal submission was stored successfully; I deleted that exact test row and verified it was gone. I also verified that the CV downloads from `/wian-brits-cv.docx`. I checked the main routes at 320px, 375px, 768px, 1024px, and 1440px; none had horizontal overflow. I also checked the site on my phone and found no bugs or broken layouts. Visible links and form controls were keyboard reachable, and the text contrast scan found no failures against WCAG AA text contrast thresholds. No layout bug surfaced in these checks, so I have not claimed a layout bug fix. W35 changes are deployed.
 
+### W35 reflection
+
+My live site is [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app). I chose a hidden honeypot field as basic spam protection; a filled field receives a generic confirmation and is not saved. I checked the layout at phone, tablet, and desktop widths and found no layout bug to fix, so I will not invent one for this reflection. I also checked keyboard reachability, text contrast, the working CV download, and the contact form's production behavior.
+
 ### W36 SEO and profile-link progress
 
 The public pages have page-specific titles, descriptions, canonical URLs, Open Graph metadata, and large social preview cards. The sitemap lists public pages without `/admin`, and robots disallows crawling `/admin`. My GitHub and [LinkedIn](https://www.linkedin.com/in/wian-brits-454b57453) profiles are linked from the Home and Contact pages. I have added the portfolio URL to my LinkedIn profile. A Lighthouse audit of the live site on 3 December 2026 scored 100 for Accessibility and 100 for SEO. The [Lighthouse score screenshot](./docs/w36-lighthouse-scores.png) records that production result.
+
+### W36 reflection
+
+My live site is [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app), and my latest production Lighthouse scores are 100 for Accessibility and 100 for SEO. The most actionable issue I found was a Lighthouse warning that the theme toggle's static accessible name did not match its visible label. I removed the static `aria-label` so the visible “Light mode” or “Dark mode” text names the button, then reran Lighthouse and confirmed both scores were 100. I also provide the Lighthouse screenshot above as evidence.
 
 ## Deployment
 
