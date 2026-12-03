@@ -125,7 +125,7 @@ The public pages have page-specific titles, descriptions, canonical URLs, Open G
 
 ## Deployment
 
-This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, and W36 SEO/profile work are live. My portfolio capstone case study is published in Supabase. I still need to add at least two other verified project entries, record the required walkthrough, and complete the final submission evidence. The latest code and deployment checks are recorded alongside this README.
+This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, W36 SEO/profile work, and the visitor-selectable dark/light theme are live. Dark mode is the default, and the selected theme is saved in the visitor's browser. My portfolio capstone case study is published in Supabase. I still need to add at least two other verified project entries, record the required walkthrough, and complete the final submission evidence. The latest code and deployment checks are recorded alongside this README.
 
 ## AI-use disclosure
 
