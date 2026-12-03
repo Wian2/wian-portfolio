@@ -1,6 +1,6 @@
-# My Portfolio
+# Wian Brits' Portfolio
 
-I am building this site to introduce myself as a Junior Full-Stack Software Developer and show my work to potential employers. It is also my final portfolio project for ITPROG26/FT.
+I built this site to introduce myself as Wian Brits, a Junior Full-Stack Software Developer, and show my work to potential employers. It is also my final portfolio project for ITPROG26/FT.
 
 **Deployment URL:** [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app)
 
@@ -54,10 +54,10 @@ The W32 wireframes are in [`docs/`](./docs/):
 
 ## Current status
 
-The project has the main routes, shared layout, and an initial case-study structure. It is still in progress:
+The portfolio is deployed and includes the main public pages, project case studies, skills evidence, contact form, CV download, and private project administration:
 
 - The project table and owner-only row-level security are set up in Supabase. The Projects page, case-study pages, and `/admin` use Supabase. Local owner sign-in and project management have been tested.
-- `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. The Projects page now has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two disclose their incomplete or unverified work.
+- `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. The Projects page has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two disclose their incomplete or unverified work.
 - The Contact form saves messages to Supabase and uses a honeypot as basic spam protection. It has been tested locally and deployed; the live honeypot path was also checked.
 - The CV page downloads my CV as a Word document.
 - My LinkedIn profile is [linkedin.com/in/wian-brits-454b57453](https://www.linkedin.com/in/wian-brits-454b57453).
@@ -75,16 +75,14 @@ The deployment URL above serves the W33 Supabase projects integration, W35 conta
 
 ## Run locally
 
-You will need Node.js and npm.
+You will need Node.js 20.9 or later and npm. Set up Supabase and the environment variables below before starting the app.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-To check or run a production build:
+Open [http://localhost:3000](http://localhost:3000). To check the project or run a production build:
 
 ```bash
 npm run lint
@@ -92,26 +90,45 @@ npm run build
 npm run start
 ```
 
-Run `npm run start` after `npm run build`.
+Run `npm run start` only after `npm run build`. The project currently has lint and build scripts; it does not have a separate automated test script.
 
 ## Configuration and secrets
 
-The app needs these public Supabase settings in `.env.local` for local development and in the Vercel project settings for deployment. Both are configured locally and for the Vercel Production environment:
+Create a Supabase project and an Auth user for the portfolio owner. In the Supabase dashboard, copy that user's UUID. Before running the migrations, replace the owner UUID currently in both migration files and `portfolioOwnerId` in [`app/lib/supabase.ts`](./app/lib/supabase.ts) with the Auth user's UUID. Keep the same UUID in all three places so the admin guard and database row-level security policies agree.
+
+Copy [`.env.example`](./.env.example) to `.env.local` and set these values from Supabase Project Settings:
+
+```bash
+cp .env.example .env.local
+```
+
+In PowerShell, use `Copy-Item .env.example .env.local` instead.
 
 ```text
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
-The variable names are also listed in [`.env.example`](./.env.example). I do not commit environment values. The public anon key is used by the app with RLS enabled; the service-role key must never be exposed to the browser or committed.
+Run the migrations in order in the Supabase SQL Editor:
 
-Copy `.env.example` to `.env.local`, then fill in the project URL and public anon/publishable key from the Supabase project settings.
+1. [`20261126170900_create_projects_table.sql`](./supabase/migrations/20261126170900_create_projects_table.sql) creates the projects table, grants, and owner/public RLS policies.
+2. [`20261201124500_create_contact_messages_table.sql`](./supabase/migrations/20261201124500_create_contact_messages_table.sql) creates the contact-message table and its insert/owner-read policies.
+
+The app uses the public anon/publishable key with RLS enabled. Never put a Supabase service-role/secret key in a `NEXT_PUBLIC_` variable, the browser, or source control. `.env.local` is ignored by Git; commit only the empty-name template in `.env.example`. For a Vercel deployment, configure the same two public variables in the project's environment settings and deploy. The live portfolio's credentials and database are not included in this repository.
 
 ### Database setup
 
-The [projects migration](./supabase/migrations/20261126170900_create_projects_table.sql) defines project content, links, an image URL, display ordering, publication status, grants, and row-level security. I ran it in the Supabase SQL Editor on 1 December 2026. Its owner-only policies are bound to my Supabase Auth user ID.
+The [projects migration](./supabase/migrations/20261126170900_create_projects_table.sql) defines project content, links, an image URL, display ordering, publication status, grants, and row-level security. I ran both migrations in the Supabase SQL Editor for my deployed site on 1 December 2026. Its owner-only policies are bound to my Supabase Auth user ID.
 
 I verified that the `projects` table has the expected columns, RLS is enabled, anonymous users have read but no write table privileges, and the four policies allow public reads of published projects and owner-only project management. Signed in as the portfolio owner, I added, edited, and deleted an unpublished test entry through `/admin`. Using the public key without an authenticated session, I confirmed a published temporary project could be read, while separate anonymous INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I removed that temporary test row. I later added and published my portfolio capstone case study through `/admin`.
+
+### Known gaps
+
+- The Family Clinic Dashboard production URL redirects signed-out visitors to an Acme-branded login page. Its portfolio image shows that login gate, not the dashboard; the remaining production checks are listed in the [Family Clinic project record](./docs/family-clinic-dashboard-project-draft.md). I have not published demo credentials.
+- The Client Marketing Site is still in progress, its repository is private, and I have not confirmed a public demo. The portfolio screenshot redacts client branding and copy; further launch and accessibility checks remain under mentor review.
+- No automated test command is configured in `package.json`; I have run the available lint and production-build checks.
+
+Before W37 submission, I reviewed tracked environment-file paths and scanned the current tracked files and reachable Git history for common high-confidence key and token patterns. `.env.example` is the only tracked environment file; `.env.local` is ignored, and the scan found no matches. This check is not a guarantee against every possible secret format; rotate any credential if a provider or reviewer identifies an exposure.
 
 ### W33 reflection
 
@@ -141,7 +158,7 @@ My live site is [https://wian-portfolio.vercel.app](https://wian-portfolio.verce
 
 ## Deployment
 
-This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, W36 SEO/profile work, and the visitor-selectable dark/light theme are live. Dark mode is the default, and the selected theme is saved in the visitor's browser. The Projects page has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two clearly disclose incomplete or unverified work. I still need to record the required walkthrough and complete the final submission evidence. The live case-study routes, theme persistence, primary public routes and assets, and production contact form have been checked. The production Lighthouse Accessibility and SEO categories both score 100.
+This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, W36 SEO/profile work, and the visitor-selectable dark/light theme are live. Dark mode is the default, and the selected theme is saved in the visitor's browser. The Projects page has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two clearly disclose incomplete or unverified work. The live case-study routes, theme persistence, primary public routes and assets, and production contact form have been checked. The production Lighthouse Accessibility and SEO categories both score 100. The W37 walkthrough is not recorded yet; the [timed recording outline](./docs/w37-walkthrough-outline.md) is preparation, not a substitute for the video.
 
 ## AI-use disclosure
 
