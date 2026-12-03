@@ -50,11 +50,11 @@ The project has the main routes, shared layout, and an initial case-study struct
 
 - The project table and owner-only row-level security are set up in Supabase. The Projects page, case-study pages, and `/admin` use Supabase. Local owner sign-in and project management have been tested.
 - `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. The projects table has no published entries yet, so the public list is currently empty.
-- The Contact form saves messages to Supabase and uses a honeypot as basic spam protection. The form has been tested locally; this W35 work is not deployed yet.
+- The Contact form saves messages to Supabase and uses a honeypot as basic spam protection. It has been tested locally and deployed; the live honeypot path was also checked.
 - The CV page downloads my CV as a Word document.
 - My LinkedIn profile is [linkedin.com/in/wian-brits-454b57453](https://www.linkedin.com/in/wian-brits-454b57453).
 
-The deployment URL above serves the W33 Supabase projects integration. The production deployment is Ready; I checked that the home, Projects, admin sign-in, case-study, and sitemap routes respond. The Projects page shows its empty state because no published projects have been added. The W35 contact-message migration is applied in Supabase, but the W35 form code is local and has not been deployed.
+The deployment URL above serves the W35 contact form and W36 SEO updates alongside the W33 Supabase projects integration. The Projects page shows its empty state because no published projects have been added. The contact-message migration is applied in Supabase. I verified the production CV download, LinkedIn links, sitemap, robots file, and social preview image; the live honeypot path returned the generic confirmation without submitting a message. The normal message insert was verified locally, but I have not sent a test message through the live site.
 
 ## Built with
 
@@ -113,18 +113,18 @@ I created a `projects` table for project details, links, images, publication sta
 
 The separate [contact-message migration](./supabase/migrations/20261201124500_create_contact_messages_table.sql) has been applied in the Supabase SQL Editor. Its RLS policy allows anonymous inserts and restricts reads to my configured Auth user; anonymous read, update, and delete attempts were rejected with PostgreSQL permission code `42501`. In a SQL transaction using the authenticated role and owner UUID claim, I verified that the owner can read a test message and another authenticated UUID cannot; I then removed the test message.
 
-The Contact form inserts messages using the public anon key and uses a hidden `website` honeypot; a filled honeypot receives a generic confirmation without being stored. I tested a normal local form submission and a honeypot submission, then verified the database contained no test rows. I checked the main routes at 320px, 375px, 768px, 1024px, and 1440px; none had horizontal overflow. I also checked the site on my phone and found no bugs or broken layouts. Visible links and form controls were keyboard reachable, and the text contrast scan found no failures against WCAG AA text contrast thresholds. My real CV is now available from `/wian-brits-cv.docx`. No layout bug surfaced in these checks, so I have not claimed a layout bug fix. W35 and W36 changes are local and have not been deployed.
+The Contact form inserts messages using the public anon key and uses a hidden `website` honeypot; a filled honeypot receives a generic confirmation without being stored. I tested a normal local form submission and a honeypot submission, then verified the database contained no test rows. After deployment, I verified that the CV downloads from `/wian-brits-cv.docx` and that the live honeypot path returns a generic confirmation; I have not sent a normal test message through the live form. I checked the main routes at 320px, 375px, 768px, 1024px, and 1440px; none had horizontal overflow. I also checked the site on my phone and found no bugs or broken layouts. Visible links and form controls were keyboard reachable, and the text contrast scan found no failures against WCAG AA text contrast thresholds. No layout bug surfaced in these checks, so I have not claimed a layout bug fix. W35 changes are deployed.
 
 ### W36 SEO and profile-link progress
 
-The public pages now have page-specific titles, descriptions, canonical URLs, Open Graph metadata, and large social preview cards. The project already had a generated sitemap and a robots file; I verified the sitemap lists public pages without `/admin`, and robots disallows crawling `/admin`. My GitHub and [LinkedIn](https://www.linkedin.com/in/wian-brits-454b57453) profiles are linked from the Home and Contact pages. I ran Lighthouse against the local production build on 1 December 2026: Accessibility scored 100 and SEO scored 100. The [Lighthouse score screenshot](./docs/w36-lighthouse-scores.png) records that local result; these changes have not been deployed, so the scores still need to be checked against the live site. I still need to add the portfolio URL to my LinkedIn profile.
+The public pages have page-specific titles, descriptions, canonical URLs, Open Graph metadata, and large social preview cards. The sitemap lists public pages without `/admin`, and robots disallows crawling `/admin`. My GitHub and [LinkedIn](https://www.linkedin.com/in/wian-brits-454b57453) profiles are linked from the Home and Contact pages. A Lighthouse audit of the live site on 3 December 2026 scored 100 for Accessibility and 100 for SEO. The [Lighthouse score screenshot](./docs/w36-lighthouse-scores.png) records the production result. I still need to add the portfolio URL to my LinkedIn profile.
 
 ## Deployment
 
-This is a Next.js project deployed on Vercel. The latest production deployment is Ready, and `npm run lint` and `npm run build` have passed. Before I treat the site as my final portfolio, I still need to:
+This is a Next.js project deployed on Vercel. The W35 contact form and W36 SEO changes are deployed. `npm run lint`, `npm run build`, and the live Accessibility and SEO checks have passed. Before I treat the site as my final portfolio, I still need to:
 
-1. Deploy the W35 form and W36 SEO changes, then verify the live form, CV download, metadata, sitemap, robots, and Lighthouse scores.
-2. Add my portfolio URL to my LinkedIn profile.
+1. Add my portfolio URL to my LinkedIn profile.
+2. Verify a normal message submission through the live contact form when appropriate.
 3. Replace draft content and verify project links.
 
 ## AI-use disclosure
