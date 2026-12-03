@@ -53,7 +53,7 @@ The W32 wireframes are in [`docs/`](./docs/):
 The project has the main routes, shared layout, and an initial case-study structure. It is still in progress:
 
 - The project table and owner-only row-level security are set up in Supabase. The Projects page, case-study pages, and `/admin` use Supabase. Local owner sign-in and project management have been tested.
-- `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. My portfolio capstone case study is now published on the Projects page; I still need to add other verified projects.
+- `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. The Projects page now has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two disclose their incomplete or unverified work.
 - The Contact form saves messages to Supabase and uses a honeypot as basic spam protection. It has been tested locally and deployed; the live honeypot path was also checked.
 - The CV page downloads my CV as a Word document.
 - My LinkedIn profile is [linkedin.com/in/wian-brits-454b57453](https://www.linkedin.com/in/wian-brits-454b57453).
@@ -125,7 +125,7 @@ The public pages have page-specific titles, descriptions, canonical URLs, Open G
 
 ## Deployment
 
-This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, W36 SEO/profile work, and the visitor-selectable dark/light theme are live. Dark mode is the default, and the selected theme is saved in the visitor's browser. My portfolio capstone case study is published in Supabase. I still need to add at least two other verified project entries, record the required walkthrough, and complete the final submission evidence. The live case-study route, theme persistence, primary public routes and assets, and production contact form have been checked. The production Lighthouse Accessibility and SEO categories both score 100.
+This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, W36 SEO/profile work, and the visitor-selectable dark/light theme are live. Dark mode is the default, and the selected theme is saved in the visitor's browser. The Projects page has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two clearly disclose incomplete or unverified work. I still need to record the required walkthrough and complete the final submission evidence. The live case-study routes, theme persistence, primary public routes and assets, and production contact form have been checked. The production Lighthouse Accessibility and SEO categories both score 100.
 
 ## AI-use disclosure
 
