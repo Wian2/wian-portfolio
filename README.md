@@ -38,6 +38,10 @@ Shared footer
 
 On a phone, the content should stack into a single column and the links should remain easy to use. Each project case study should use real details and evidence rather than invented outcomes or sample links.
 
+## Visual system
+
+The site defaults to a dark theme: Deep Slate (`#0F172A`) background, Slate 800 (`#1E293B`) cards with Slate 700 borders, white headings, Slate 300 body copy, and Emerald (`#10B981`) primary actions with dark text. Visitors can switch to a light theme (`#F8FAFC` background, white cards, Slate 200 borders, Slate 900 headings, Slate 700 body copy) using the header toggle. The preference is saved in the browser; Emerald links and white-text buttons use the darker `#047857` shade in light mode for accessible contrast.
+
 The W32 wireframes are in [`docs/`](./docs/):
 
 - [Home page wireframe](./docs/wireframe-home.svg)
@@ -49,12 +53,12 @@ The W32 wireframes are in [`docs/`](./docs/):
 The project has the main routes, shared layout, and an initial case-study structure. It is still in progress:
 
 - The project table and owner-only row-level security are set up in Supabase. The Projects page, case-study pages, and `/admin` use Supabase. Local owner sign-in and project management have been tested.
-- `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. The projects table has no published entries yet, so the public list is currently empty.
+- `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. My portfolio capstone case study is now published on the Projects page; I still need to add other verified projects.
 - The Contact form saves messages to Supabase and uses a honeypot as basic spam protection. It has been tested locally and deployed; the live honeypot path was also checked.
 - The CV page downloads my CV as a Word document.
 - My LinkedIn profile is [linkedin.com/in/wian-brits-454b57453](https://www.linkedin.com/in/wian-brits-454b57453).
 
-The deployment URL above serves the W35 contact form and W36 SEO updates alongside the W33 Supabase projects integration. The Projects page shows its empty state because no published projects have been added. The contact-message migration is applied in Supabase. I verified the production CV download, LinkedIn links, sitemap, robots file, and social preview image; the live honeypot path returned the generic confirmation without submitting a message. The normal message insert was verified locally, but I have not sent a test message through the live site.
+The deployment URL above serves the W33 Supabase projects integration, W35 contact form and CV, and W36 SEO and profile links. The portfolio capstone case study is published in Supabase and appears on the public Projects page. The contact-message migration is applied in Supabase. I verified the production CV download, LinkedIn links, sitemap, robots file, social preview image, and live contact honeypot behavior.
 
 ## Built with
 
@@ -103,30 +107,26 @@ Copy `.env.example` to `.env.local`, then fill in the project URL and public ano
 
 The [projects migration](./supabase/migrations/20261126170900_create_projects_table.sql) defines project content, links, an image URL, display ordering, publication status, grants, and row-level security. I ran it in the Supabase SQL Editor on 1 December 2026. Its owner-only policies are bound to my Supabase Auth user ID.
 
-I verified that the `projects` table has the expected columns, RLS is enabled, anonymous users have read but no write table privileges, and the four policies allow public reads of published projects and owner-only project management. Signed in as the portfolio owner, I added, edited, and deleted an unpublished test entry through `/admin`. Using the public key without an authenticated session, I confirmed a published temporary project could be read, while separate anonymous INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I removed the temporary published row and confirmed it was gone; the public Projects page currently reports that there are no published projects.
+I verified that the `projects` table has the expected columns, RLS is enabled, anonymous users have read but no write table privileges, and the four policies allow public reads of published projects and owner-only project management. Signed in as the portfolio owner, I added, edited, and deleted an unpublished test entry through `/admin`. Using the public key without an authenticated session, I confirmed a published temporary project could be read, while separate anonymous INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I removed that temporary test row. I later added and published my portfolio capstone case study through `/admin`.
 
 ### W33 reflection
 
-I created a `projects` table for project details, links, images, publication status, and display order, and enabled row-level security. Its policies allow visitors to read published projects while restricting writes to my owner account. Using the public anon key without an authenticated session, I confirmed a published temporary project could be read, while separate INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I deleted the temporary published row and confirmed that no projects remain in the public list.
+I created a `projects` table for project details, links, images, publication status, and display order, and enabled row-level security. Its policies allow visitors to read published projects while restricting writes to my owner account. Using the public anon key without an authenticated session, I confirmed a published temporary project could be read, while separate INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I deleted the temporary published row; I later published my portfolio capstone as the first permanent project entry.
 
 ### W35 contact form progress
 
 The separate [contact-message migration](./supabase/migrations/20261201124500_create_contact_messages_table.sql) has been applied in the Supabase SQL Editor. Its RLS policy allows anonymous inserts and restricts reads to my configured Auth user; anonymous read, update, and delete attempts were rejected with PostgreSQL permission code `42501`. In a SQL transaction using the authenticated role and owner UUID claim, I verified that the owner can read a test message and another authenticated UUID cannot; I then removed the test message.
 
-The Contact form inserts messages using the public anon key and uses a hidden `website` honeypot; a filled honeypot receives a generic confirmation without being stored. I tested a normal local form submission and a honeypot submission, then verified the database contained no test rows. After deployment, I verified that the CV downloads from `/wian-brits-cv.docx` and that the live honeypot path returns a generic confirmation; I have not sent a normal test message through the live form. I checked the main routes at 320px, 375px, 768px, 1024px, and 1440px; none had horizontal overflow. I also checked the site on my phone and found no bugs or broken layouts. Visible links and form controls were keyboard reachable, and the text contrast scan found no failures against WCAG AA text contrast thresholds. No layout bug surfaced in these checks, so I have not claimed a layout bug fix. W35 changes are deployed.
+The Contact form inserts messages using the public anon key and uses a hidden `website` honeypot; a filled honeypot receives a generic confirmation without being stored. I tested a normal local form submission and a honeypot submission, then verified the database contained no test rows. After deployment, I verified that the CV downloads from `/wian-brits-cv.docx` and that the live honeypot path returns a generic confirmation. I checked the main routes at 320px, 375px, 768px, 1024px, and 1440px; none had horizontal overflow. I also checked the site on my phone and found no bugs or broken layouts. Visible links and form controls were keyboard reachable, and the text contrast scan found no failures against WCAG AA text contrast thresholds. No layout bug surfaced in these checks, so I have not claimed a layout bug fix. W35 changes are deployed.
 
 ### W36 SEO and profile-link progress
 
-The public pages have page-specific titles, descriptions, canonical URLs, Open Graph metadata, and large social preview cards. The sitemap lists public pages without `/admin`, and robots disallows crawling `/admin`. My GitHub and [LinkedIn](https://www.linkedin.com/in/wian-brits-454b57453) profiles are linked from the Home and Contact pages. A Lighthouse audit of the live site on 3 December 2026 scored 100 for Accessibility and 100 for SEO. The [Lighthouse score screenshot](./docs/w36-lighthouse-scores.png) records the production result. I still need to add the portfolio URL to my LinkedIn profile.
+The public pages have page-specific titles, descriptions, canonical URLs, Open Graph metadata, and large social preview cards. The sitemap lists public pages without `/admin`, and robots disallows crawling `/admin`. My GitHub and [LinkedIn](https://www.linkedin.com/in/wian-brits-454b57453) profiles are linked from the Home and Contact pages. I have added the portfolio URL to my LinkedIn profile. A Lighthouse audit of the live site on 3 December 2026 scored 100 for Accessibility and 100 for SEO. The [Lighthouse score screenshot](./docs/w36-lighthouse-scores.png) records that production result.
 
 ## Deployment
 
-This is a Next.js project deployed on Vercel. The W35 contact form and W36 SEO changes are deployed. `npm run lint`, `npm run build`, and the live Accessibility and SEO checks have passed. Before I treat the site as my final portfolio, I still need to:
-
-1. Add my portfolio URL to my LinkedIn profile.
-2. Verify a normal message submission through the live contact form when appropriate.
-3. Replace draft content and verify project links.
+This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, and W36 SEO/profile work are live. My portfolio capstone case study is published in Supabase. I still need to add at least two other verified project entries, record the required walkthrough, and complete the final submission evidence. The latest code and deployment checks are recorded alongside this README.
 
 ## AI-use disclosure
 
-I used AI assistance to analyze the project brief and rubric, plan the site structure, draft initial copy, and help scaffold and review parts of the code and documentation. I am responsible for checking the work, understanding the code, and replacing draft content with accurate personal details.
+I used AI assistance to analyze the project brief and rubric, plan the site structure, draft copy, and create substantial parts of the implementation, debugging, and documentation. I set the requirements and design direction, made the main product decisions, supplied my personal content, and reviewed and tested the results. I am responsible for checking the work, understanding and explaining the code, and keeping the portfolio content accurate.

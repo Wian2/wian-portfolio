@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { SiteFooter, SiteHeader } from "@/app/components/site-shell";
 import "./globals.css";
 
@@ -53,14 +54,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-950 text-slate-100">
+      <body className="min-h-full bg-background text-heading">
         <div className="flex min-h-screen flex-col">
           <SiteHeader />
           <div className="flex-1">{children}</div>
           <SiteFooter />
         </div>
+        <Script id="theme-preference" strategy="beforeInteractive">
+          {`try {
+  if (localStorage.getItem("portfolio-theme") === "light") {
+    document.documentElement.dataset.theme = "light";
+  }
+} catch (error) {
+  console.error("Could not read the saved theme preference.", error);
+}`}
+        </Script>
       </body>
     </html>
   );

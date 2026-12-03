@@ -1,13 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #020617;
-  --foreground: #e2e8f0;
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0f172a;
+  --surface: #1e293b;
+  --surface-muted: #0f172a;
+  --subtle-border: #334155;
+  --heading: #ffffff;
+  --body-copy: #cbd5e1;
+  --muted-copy: #94a3b8;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-button: #10b981;
+  --accent-button-text: #0f172a;
+  --accent-button-hover: #34d399;
+  --field-background: #0f172a;
+  --success: #6ee7b7;
+  --danger: #fecdd3;
+  --danger-border: #881337;
+  --danger-border-hover: #be123c;
+  --warning: #fde68a;
+  --warning-background: rgb(69 26 3 / 30%);
+  --warning-border: rgb(146 64 14 / 60%);
+  --disabled-background: #334155;
+  --disabled-copy: #cbd5e1;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --subtle-border: #e2e8f0;
+  --heading: #0f172a;
+  --body-copy: #334155;
+  --muted-copy: #475569;
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-button: #047857;
+  --accent-button-text: #ffffff;
+  --accent-button-hover: #065f46;
+  --field-background: #ffffff;
+  --success: #047857;
+  --danger: #be123c;
+  --danger-border: #fecdd3;
+  --danger-border-hover: #fb7185;
+  --warning: #92400e;
+  --warning-background: #fffbeb;
+  --warning-border: #fcd34d;
+  --disabled-background: #e2e8f0;
+  --disabled-copy: #475569;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-subtle-border: var(--subtle-border);
+  --color-heading: var(--heading);
+  --color-body-copy: var(--body-copy);
+  --color-muted-copy: var(--muted-copy);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-button: var(--accent-button);
+  --color-accent-button-text: var(--accent-button-text);
+  --color-accent-button-hover: var(--accent-button-hover);
+  --color-field-background: var(--field-background);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-border: var(--danger-border);
+  --color-danger-border-hover: var(--danger-border-hover);
+  --color-warning: var(--warning);
+  --color-warning-background: var(--warning-background);
+  --color-warning-border: var(--warning-border);
+  --color-disabled-background: var(--disabled-background);
+  --color-disabled-copy: var(--disabled-copy);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -18,14 +86,54 @@ html {
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--heading);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+body,
+header,
+footer,
+main > div,
+main section,
+main article,
+main form,
+main li,
+main p,
+main h1,
+main h2,
+main a,
+main button,
+main input,
+main textarea {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
 }
 
 * {
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 a {
   text-decoration: none;
+}
+
+.theme-toggle-light,
+.theme-toggle-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle-light,
+:root[data-theme="light"] .theme-toggle-dark {
+  display: inline;
 }

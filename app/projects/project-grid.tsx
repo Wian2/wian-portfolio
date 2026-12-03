@@ -46,12 +46,12 @@ export function ProjectGrid() {
   }, [config]);
 
   if (loading) {
-    return <p className="text-slate-400">Loading projects…</p>;
+    return <p className="text-muted-copy">Loading projects…</p>;
   }
 
   if (error) {
     return (
-      <p role="alert" className="rounded-2xl border border-amber-700/60 bg-amber-950/30 p-5 text-amber-200">
+      <p role="alert" className="rounded-2xl border border-warning-border bg-warning-background p-5 text-warning">
         {error}
       </p>
     );
@@ -59,7 +59,7 @@ export function ProjectGrid() {
 
   if (projects.length === 0) {
     return (
-      <p className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 text-slate-300">
+      <p className="rounded-2xl border border-subtle-border bg-surface p-6 text-body-copy">
         No published projects are available yet.
       </p>
     );
@@ -70,7 +70,7 @@ export function ProjectGrid() {
       {projects.map((project) => (
         <article
           key={project.id}
-          className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 shadow-xl shadow-slate-950/30"
+          className="overflow-hidden rounded-3xl border border-subtle-border bg-surface shadow-xl shadow-slate-950/30"
         >
           {project.image_url ? (
             <Image
@@ -83,19 +83,19 @@ export function ProjectGrid() {
             />
           ) : null}
           <div className="p-6">
-            <p className="text-sm uppercase tracking-[0.2em] text-sky-300">
+            <p className="text-sm uppercase tracking-[0.2em] text-accent">
               Project
             </p>
-            <h2 className="mt-4 text-2xl font-semibold text-white">
+            <h2 className="mt-4 text-2xl font-semibold text-heading">
               {project.title}
             </h2>
-            <p className="mt-4 text-slate-300">{project.summary}</p>
+            <p className="mt-4 text-body-copy">{project.summary}</p>
 
             <div className="mt-5 flex flex-wrap gap-2">
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-200"
+                  className="rounded-full border border-subtle-border bg-surface-muted px-2 py-1 text-xs text-body-copy"
                 >
                   {tech}
                 </span>
@@ -105,7 +105,7 @@ export function ProjectGrid() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={`/projects/${project.slug}`}
-                className="rounded-full bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 transition hover:bg-sky-400"
+                className="rounded-full bg-accent-button px-4 py-2 text-sm font-medium text-accent-button-text transition hover:bg-accent-button-hover"
               >
                 Case study
               </Link>
@@ -114,7 +114,7 @@ export function ProjectGrid() {
                   href={project.live_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-slate-600 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-400 hover:text-white"
+                  className="rounded-full border border-subtle-border px-4 py-2 text-sm font-medium text-body-copy transition hover:border-accent hover:text-heading"
                 >
                   Live
                 </a>

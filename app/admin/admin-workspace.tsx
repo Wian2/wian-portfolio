@@ -41,8 +41,8 @@ const emptyForm: ProjectForm = {
 };
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-sky-400";
-const labelClass = "block text-sm font-medium text-slate-200";
+  "mt-2 w-full rounded-xl border border-subtle-border bg-field-background px-4 py-3 text-heading outline-none focus:border-accent";
+const labelClass = "block text-sm font-medium text-body-copy";
 
 function formFromProject(project: ProjectRow): ProjectForm {
   return {
@@ -260,21 +260,21 @@ export function AdminWorkspace() {
   }
 
   if (authLoading) {
-    return <p className="text-slate-400">Checking admin access…</p>;
+    return <p className="text-muted-copy">Checking admin access…</p>;
   }
 
   if (!config.client) {
-    return <p role="alert" className="text-amber-200">{config.error}</p>;
+    return <p role="alert" className="text-warning">{config.error}</p>;
   }
 
   if (!user) {
     return (
-      <section className="max-w-xl rounded-3xl border border-slate-800 bg-slate-900/70 p-8">
-        <h1 className="text-3xl font-bold text-white">Admin sign in</h1>
-        <p className="mt-3 text-slate-300">
+      <section className="max-w-xl rounded-3xl border border-subtle-border bg-surface p-8">
+        <h1 className="text-3xl font-bold text-heading">Admin sign in</h1>
+        <p className="mt-3 text-body-copy">
           Sign in with the portfolio owner account to manage project entries.
         </p>
-        {error ? <p role="alert" className="mt-5 text-amber-200">{error}</p> : null}
+        {error ? <p role="alert" className="mt-5 text-warning">{error}</p> : null}
         <form onSubmit={handleSignIn} className="mt-6 space-y-5">
           <label className={labelClass}>
             Email
@@ -297,7 +297,7 @@ export function AdminWorkspace() {
             />
           </label>
           <button
-            className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full bg-accent-button px-5 py-3 text-sm font-semibold text-accent-button-text transition hover:bg-accent-button-hover disabled:cursor-not-allowed disabled:opacity-60"
             type="submit"
             disabled={formBusy}
           >
@@ -310,15 +310,15 @@ export function AdminWorkspace() {
 
   if (user.id !== portfolioOwnerId) {
     return (
-      <section className="max-w-xl rounded-3xl border border-slate-800 bg-slate-900/70 p-8">
-        <h1 className="text-3xl font-bold text-white">Access denied</h1>
-        <p className="mt-3 text-slate-300">
+      <section className="max-w-xl rounded-3xl border border-subtle-border bg-surface p-8">
+        <h1 className="text-3xl font-bold text-heading">Access denied</h1>
+        <p className="mt-3 text-body-copy">
           This account is not authorized to manage this portfolio.
         </p>
         <button
           type="button"
           onClick={() => void handleSignOut()}
-          className="mt-6 rounded-full border border-slate-600 px-5 py-3 text-sm font-medium text-slate-200 hover:border-slate-400 hover:text-white"
+          className="mt-6 rounded-full border border-subtle-border px-5 py-3 text-sm font-medium text-body-copy hover:border-accent hover:text-heading"
         >
           Sign out
         </button>
@@ -330,23 +330,23 @@ export function AdminWorkspace() {
     <div className="space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-bold text-white">Manage projects</h1>
-          <p className="mt-2 text-slate-300">Signed in as the portfolio owner.</p>
+          <h1 className="text-4xl font-bold text-heading">Manage projects</h1>
+          <p className="mt-2 text-body-copy">Signed in as the portfolio owner.</p>
         </div>
         <button
           type="button"
           onClick={() => void handleSignOut()}
-          className="rounded-full border border-slate-600 px-5 py-3 text-sm font-medium text-slate-200 hover:border-slate-400 hover:text-white"
+          className="rounded-full border border-subtle-border px-5 py-3 text-sm font-medium text-body-copy hover:border-accent hover:text-heading"
         >
           Sign out
         </button>
       </div>
 
-      {error ? <p role="alert" className="text-amber-200">{error}</p> : null}
-      {notice ? <p role="status" className="text-emerald-300">{notice}</p> : null}
+      {error ? <p role="alert" className="text-warning">{error}</p> : null}
+      {notice ? <p role="status" className="text-success">{notice}</p> : null}
 
-      <section className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 md:p-8">
-        <h2 className="text-2xl font-semibold text-white">
+      <section className="rounded-3xl border border-subtle-border bg-surface p-6 md:p-8">
+        <h2 className="text-2xl font-semibold text-heading">
           {editingId ? "Edit project" : "Add a project"}
         </h2>
         <form onSubmit={handleSaveProject} className="mt-6 grid gap-5 md:grid-cols-2">
@@ -398,16 +398,16 @@ export function AdminWorkspace() {
             Display order
             <input className={inputClass} type="number" min="0" step="1" value={form.sort_order} onChange={(event) => updateForm("sort_order", event.target.value)} required />
           </label>
-          <label className="flex items-center gap-3 text-sm text-slate-200 md:col-span-2">
-            <input type="checkbox" checked={form.is_published} onChange={(event) => updateForm("is_published", event.target.checked)} className="size-4 accent-sky-400" />
+          <label className="flex items-center gap-3 text-sm text-body-copy md:col-span-2">
+            <input type="checkbox" checked={form.is_published} onChange={(event) => updateForm("is_published", event.target.checked)} className="size-4 accent-accent-button" />
             Publish this project on the public site
           </label>
           <div className="flex flex-wrap gap-3 md:col-span-2">
-            <button type="submit" disabled={formBusy} className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={formBusy} className="rounded-full bg-accent-button px-5 py-3 text-sm font-semibold text-accent-button-text transition hover:bg-accent-button-hover disabled:cursor-not-allowed disabled:opacity-60">
               {formBusy ? "Saving…" : editingId ? "Save changes" : "Add project"}
             </button>
             {editingId ? (
-              <button type="button" onClick={cancelEdit} className="rounded-full border border-slate-600 px-5 py-3 text-sm font-medium text-slate-200 hover:border-slate-400 hover:text-white">
+              <button type="button" onClick={cancelEdit} className="rounded-full border border-subtle-border px-5 py-3 text-sm font-medium text-body-copy hover:border-accent hover:text-heading">
                 Cancel edit
               </button>
             ) : null}
@@ -416,27 +416,27 @@ export function AdminWorkspace() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold text-white">Project entries</h2>
-        {loadingProjects ? <p className="mt-4 text-slate-400">Loading projects…</p> : null}
+        <h2 className="text-2xl font-semibold text-heading">Project entries</h2>
+        {loadingProjects ? <p className="mt-4 text-muted-copy">Loading projects…</p> : null}
         {!loadingProjects && projects.length === 0 ? (
-          <p className="mt-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 text-slate-300">
+          <p className="mt-4 rounded-2xl border border-subtle-border bg-surface p-5 text-body-copy">
             There are no project entries yet.
           </p>
         ) : null}
         <ul className="mt-4 space-y-3">
           {projects.map((project) => (
-            <li key={project.id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <li key={project.id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-subtle-border bg-surface p-5">
               <div>
-                <h3 className="font-semibold text-white">{project.title}</h3>
-                <p className="mt-1 text-sm text-slate-400">
+                <h3 className="font-semibold text-heading">{project.title}</h3>
+                <p className="mt-1 text-sm text-muted-copy">
                   /{project.slug} · {project.is_published ? "Published" : "Draft"} · Order {project.sort_order}
                 </p>
               </div>
               <div className="flex gap-3">
-                <button type="button" onClick={() => { setEditingId(project.id); setForm(formFromProject(project)); setError(null); setNotice(null); }} className="rounded-full border border-slate-600 px-4 py-2 text-sm text-slate-200 hover:border-slate-400 hover:text-white">
+                <button type="button" onClick={() => { setEditingId(project.id); setForm(formFromProject(project)); setError(null); setNotice(null); }} className="rounded-full border border-subtle-border px-4 py-2 text-sm text-body-copy hover:border-accent hover:text-heading">
                   Edit
                 </button>
-                <button type="button" onClick={() => void handleDeleteProject(project)} className="rounded-full border border-rose-800 px-4 py-2 text-sm text-rose-200 hover:border-rose-600">
+                <button type="button" onClick={() => void handleDeleteProject(project)} className="rounded-full border border-danger-border px-4 py-2 text-sm text-danger hover:border-danger-border-hover">
                   Delete
                 </button>
               </div>

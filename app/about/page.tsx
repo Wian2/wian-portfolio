@@ -10,12 +10,12 @@ export const metadata = createPageMetadata(
 export default function AboutPage() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-16">
-      <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/50">
-        <p className="text-sm uppercase tracking-[0.2em] text-sky-300">About</p>
-        <h1 className="mt-3 text-4xl font-bold text-white">I build practical, human-centred web products.</h1>
+      <div className="rounded-3xl border border-subtle-border bg-surface p-8 shadow-2xl shadow-slate-950/50">
+        <p className="text-sm uppercase tracking-[0.2em] text-accent">About</p>
+        <h1 className="mt-3 text-4xl font-bold text-heading">I build practical, human-centred web products.</h1>
 
         <div className="mt-8 grid gap-8 md:grid-cols-[1.3fr_0.7fr]">
-          <div className="space-y-5 text-slate-300">
+          <div className="space-y-5 text-body-copy">
             <p className="leading-7">
               I am a Junior Full-Stack Software Developer focused on creating accessible, high-quality digital experiences that solve real problems. I enjoy turning ideas into polished interfaces and dependable applications that people can understand and trust.
             </p>
@@ -27,9 +27,9 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-700 bg-slate-950 p-5">
-            <h2 className="text-lg font-semibold text-white">Profile</h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-300">
+          <div className="rounded-2xl border border-subtle-border bg-surface-muted p-5">
+            <h2 className="text-lg font-semibold text-heading">Profile</h2>
+            <ul className="mt-4 space-y-3 text-sm text-body-copy">
               <li>Role: Junior Full-Stack Software Developer</li>
               <li>Focus: Product UI, performance, and quality</li>
               <li>Tools: Next.js, React, TypeScript, Tailwind, Supabase</li>
@@ -38,10 +38,10 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-10 flex flex-wrap gap-4">
-          <Link href="/projects" className="rounded-full bg-sky-500 px-5 py-3 text-sm font-medium text-slate-950 transition hover:bg-sky-400">
+          <Link href="/projects" className="rounded-full bg-accent-button px-5 py-3 text-sm font-medium text-accent-button-text transition hover:bg-accent-button-hover">
             View projects
           </Link>
-          <Link href="/contact" className="rounded-full border border-slate-600 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-slate-400 hover:text-white">
+          <Link href="/contact" className="rounded-full border border-subtle-border px-5 py-3 text-sm font-medium text-body-copy transition hover:border-accent hover:text-heading">
             Get in touch
           </Link>
         </div>

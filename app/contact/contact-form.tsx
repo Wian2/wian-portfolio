@@ -4,8 +4,8 @@ import { useMemo, useState, type FormEvent } from "react";
 import { createSupabaseBrowserClient } from "@/app/lib/supabase";
 
 const inputClass =
-  "rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none placeholder:text-slate-400 focus-visible:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-400";
-const labelClass = "grid gap-2 text-sm text-slate-200";
+  "rounded-xl border border-subtle-border bg-field-background px-4 py-3 text-heading outline-none placeholder:text-muted-copy focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent";
+const labelClass = "grid gap-2 text-sm text-body-copy";
 
 export function ContactForm() {
   const config = useMemo(() => createSupabaseBrowserClient(), []);
@@ -62,7 +62,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-slate-800 bg-slate-900/70 p-8 shadow-2xl shadow-slate-950/50"
+      className="rounded-3xl border border-subtle-border bg-surface p-8 shadow-2xl shadow-slate-950/50"
     >
       <h2 className="mb-5 text-2xl font-semibold text-white">Send me a message</h2>
       <div className="grid gap-5">
@@ -119,12 +119,12 @@ export function ContactForm() {
         </div>
 
         {error ? (
-          <p role="alert" className="text-sm text-rose-300">
+          <p role="alert" className="text-sm text-danger">
             {error}
           </p>
         ) : null}
         {notice ? (
-          <p role="status" className="text-sm text-emerald-300">
+          <p role="status" className="text-sm text-success">
             {notice}
           </p>
         ) : null}
@@ -132,7 +132,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting || !config.client}
-          className="mt-2 rounded-full bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-300"
+          className="mt-2 rounded-full bg-accent-button px-5 py-3 text-sm font-semibold text-accent-button-text transition hover:bg-accent-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-disabled-background disabled:text-disabled-copy"
         >
           {isSubmitting ? "Sending…" : "Send message"}
         </button>
