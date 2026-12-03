@@ -129,11 +129,15 @@ a {
 }
 
 .theme-toggle-light,
-.theme-toggle-dark {
+.theme-toggle-dark,
+.theme-toggle-light-icon,
+.theme-toggle-dark-icon {
   display: none;
 }
 
 :root[data-theme="dark"] .theme-toggle-light,
-:root[data-theme="light"] .theme-toggle-dark {
+:root[data-theme="dark"] .theme-toggle-light-icon,
+:root[data-theme="light"] .theme-toggle-dark,
+:root[data-theme="light"] .theme-toggle-dark-icon {
   display: inline;
 }
