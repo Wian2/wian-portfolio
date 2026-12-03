@@ -44,8 +44,9 @@ release scope I documented.
 
 **Repository:** https://github.com/Wian2/learn-nextjs
 **Live site:** https://nextjs-dashboard-chi-flax-58.vercel.app/dashboard
-**Image URL:** I have not selected an image yet. The entry is published
-without a project preview image; I may add a suitable screenshot later.
+**Image URL:** `https://raw.githubusercontent.com/Wian2/wian-portfolio/main/docs/w34-family-clinic-login-gate.png`.
+This screenshot captures only the public, signed-out Acme-branded login gate;
+it does not show the dashboard or verify its features.
 
 ## Follow-up
 
@@ -53,4 +54,5 @@ without a project preview image; I may add a suitable screenshot later.
   status accurately.
 - Confirm which deployed features I can show to a public visitor and whether
   I can share a demo account privately with an assessor.
-- Consider adding a suitable image to the project entry.
+- Replace the login-gate image with an approved dashboard screenshot if safe
+  access becomes available.

@@ -115,7 +115,7 @@ I created a `projects` table for project details, links, images, publication sta
 
 ### W34 reflection
 
-My live site is [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app). I wrote my case study for potential employers and the people assessing my final project. I cut speculative sample projects and kept the entries to work I can accurately describe. I captured [a screenshot of my live portfolio](./docs/w34-portfolio-homepage.png), but still need suitable screenshots for the Family Clinic Dashboard and a client-approved anonymized image for the Client Marketing Site to satisfy all three screenshot requirements. I have kept incomplete or unverified work disclosed.
+My live site is [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app). I wrote my case study for potential employers and the people assessing my final project. I cut speculative sample projects and kept the entries to work I can accurately describe. I added a [portfolio homepage screenshot](./docs/w34-portfolio-homepage.png) and a [Family Clinic login-gate screenshot](./docs/w34-family-clinic-login-gate.png); the latter shows only the public Acme-branded sign-in screen, not the dashboard. I also added an [anonymized client-site screenshot](./docs/w34-client-site-anonymized.png) with identifying branding and copy redacted, and I continue to disclose incomplete or unverified work.
 
 ### W35 contact form progress
 

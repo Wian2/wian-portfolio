@@ -51,11 +51,14 @@ reflect only work that is complete and verified.
 **Repository:** Not linked because the source repository is private.
 **Live site:** Not linked; I have not confirmed a public, ungated demo suitable
 for portfolio visitors.
-**Image URL:** I have not selected a client-approved image for this entry.
+**Image URL:** `https://raw.githubusercontent.com/Wian2/wian-portfolio/main/docs/w34-client-site-anonymized.png`.
+The screenshot is an anonymized capture of the actual local home-page work;
+the client's brand and identifying copy have been covered before publication.
 
 ## Follow-up
 
 - Complete the mentor review and the remaining phase-one acceptance checks.
 - Confirm what can be shown publicly without identifying the client or
   exposing private project details.
-- Choose an image that is approved for public use.
+- Replace the redacted image with a client-approved unredacted screenshot only
+  if the client approves that public use.

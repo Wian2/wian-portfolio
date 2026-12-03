@@ -20,7 +20,7 @@ This copy records the project entry I published through `/admin` and the wording
 
 **Repository:** https://github.com/Wian2/wian-portfolio
 **Live site:** https://wian-portfolio.vercel.app
-**Image URL:** `https://wian-portfolio.vercel.app/opengraph-image` (the portfolio's branded social-preview image)
+**Image URL:** `https://raw.githubusercontent.com/Wian2/wian-portfolio/main/docs/w34-portfolio-homepage.png` (captured from the live portfolio homepage)
 
 ## Follow-up
 
