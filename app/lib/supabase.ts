@@ -39,6 +39,20 @@ export type ProjectValues = {
 type ProjectInsert = ProjectValues & { owner_id?: string };
 type ProjectUpdate = Partial<ProjectValues> & { owner_id?: string };
 
+export type ContactMessageRow = {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  created_at: string;
+};
+
+type ContactMessageInsert = {
+  name: string;
+  email: string;
+  message: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -46,6 +60,12 @@ export type Database = {
         Row: ProjectRow;
         Insert: ProjectInsert;
         Update: ProjectUpdate;
+        Relationships: [];
+      };
+      contact_messages: {
+        Row: ContactMessageRow;
+        Insert: ContactMessageInsert;
+        Update: Partial<ContactMessageInsert>;
         Relationships: [];
       };
     };

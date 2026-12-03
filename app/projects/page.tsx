@@ -1,4 +1,11 @@
 import { ProjectGrid } from "@/app/projects/project-grid";
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Projects",
+  "Explore Wian's project case studies and product work.",
+  "/projects",
+);
 
 export default function ProjectsPage() {
   return (

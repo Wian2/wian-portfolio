@@ -22,6 +22,6 @@ export const profile = {
   bio:
     "I build modern web experiences with a focus on accessibility, performance, and meaningful product outcomes.",
   github: "https://github.com/Wian2",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/wian-brits-454b57453",
   email: "77britswian05@gmail.com",
 };

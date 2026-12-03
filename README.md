@@ -19,7 +19,7 @@ The site is planned around these pages:
 | `/projects` | Projects I have confirmed and can show |
 | `/projects/[slug]` | A case study: the problem, my role, the stack, screenshots, links, outcome, and what I would do next |
 | `/skills` | Skills linked to evidence from my own work |
-| `/contact` | How to reach me and, later, a working contact form |
+| `/contact` | Contact details and a form for sending a message |
 | `/cv` | My CV and a download link |
 | `/admin` | A private area for the portfolio owner to manage project content |
 
@@ -50,11 +50,11 @@ The project has the main routes, shared layout, and an initial case-study struct
 
 - The project table and owner-only row-level security are set up in Supabase. The Projects page, case-study pages, and `/admin` use Supabase. Local owner sign-in and project management have been tested.
 - `/admin` requires Supabase Auth sign-in, and only the configured portfolio owner can manage projects. The projects table has no published entries yet, so the public list is currently empty.
-- The contact form does not submit messages yet. Email is available on the Contact page.
-- The CV download is a temporary text file, not my final CV.
-- I do not have a LinkedIn profile yet.
+- The Contact form saves messages to Supabase and uses a honeypot as basic spam protection. The form has been tested locally; this W35 work is not deployed yet.
+- The CV page downloads my CV as a Word document.
+- My LinkedIn profile is [linkedin.com/in/wian-brits-454b57453](https://www.linkedin.com/in/wian-brits-454b57453).
 
-The deployment URL above now serves the Supabase integration. The production deployment from commit `5afe27a` is Ready; I checked that the home, Projects, admin sign-in, case-study, and sitemap routes respond. The Projects page shows its empty state because no published projects have been added.
+The deployment URL above serves the W33 Supabase projects integration. The production deployment is Ready; I checked that the home, Projects, admin sign-in, case-study, and sitemap routes respond. The Projects page shows its empty state because no published projects have been added. The W35 contact-message migration is applied in Supabase, but the W35 form code is local and has not been deployed.
 
 ## Built with
 
@@ -63,7 +63,7 @@ The deployment URL above now serves the Supabase integration. The production dep
 - TypeScript
 - Tailwind CSS
 - Vercel (deployment target)
-- Supabase is used for project data and authentication; contact submissions are still planned
+- Supabase is used for project data, authentication, and contact-message storage
 
 ## Run locally
 
@@ -101,20 +101,31 @@ Copy `.env.example` to `.env.local`, then fill in the project URL and public ano
 
 ### Database setup
 
-The [projects migration](./supabase/migrations/20261126170900_create_projects_table.sql) defines project content, links, an image URL, display ordering, publication status, grants, and row-level security. I ran it in the Supabase SQL Editor on 1 December 2026. Its owner-only policies are bound to my Supabase Auth user ID. The contact-message table belongs to the later contact-form milestone and is not included in this migration.
+The [projects migration](./supabase/migrations/20261126170900_create_projects_table.sql) defines project content, links, an image URL, display ordering, publication status, grants, and row-level security. I ran it in the Supabase SQL Editor on 1 December 2026. Its owner-only policies are bound to my Supabase Auth user ID.
 
-I verified that the `projects` table has the expected columns, RLS is enabled, anonymous users have read but no write table privileges, and the four policies allow public reads of published projects and owner-only project management. Signed in as the portfolio owner, I added, edited, and deleted an unpublished test entry through `/admin`. Using the public key without an authenticated session, I confirmed a published temporary project could be read, while separate anonymous INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I removed the temporary published row and confirmed it was gone; the public Projects page currently reports that there are no published projects. Contact-message storage is separate and is not included in this migration.
+I verified that the `projects` table has the expected columns, RLS is enabled, anonymous users have read but no write table privileges, and the four policies allow public reads of published projects and owner-only project management. Signed in as the portfolio owner, I added, edited, and deleted an unpublished test entry through `/admin`. Using the public key without an authenticated session, I confirmed a published temporary project could be read, while separate anonymous INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I removed the temporary published row and confirmed it was gone; the public Projects page currently reports that there are no published projects.
 
 ### W33 reflection
 
 I created a `projects` table for project details, links, images, publication status, and display order, and enabled row-level security. Its policies allow visitors to read published projects while restricting writes to my owner account. Using the public anon key without an authenticated session, I confirmed a published temporary project could be read, while separate INSERT, UPDATE, and DELETE attempts were all rejected with PostgreSQL permission code `42501`. I deleted the temporary published row and confirmed that no projects remain in the public list.
 
+### W35 contact form progress
+
+The separate [contact-message migration](./supabase/migrations/20261201124500_create_contact_messages_table.sql) has been applied in the Supabase SQL Editor. Its RLS policy allows anonymous inserts and restricts reads to my configured Auth user; anonymous read, update, and delete attempts were rejected with PostgreSQL permission code `42501`. In a SQL transaction using the authenticated role and owner UUID claim, I verified that the owner can read a test message and another authenticated UUID cannot; I then removed the test message.
+
+The Contact form inserts messages using the public anon key and uses a hidden `website` honeypot; a filled honeypot receives a generic confirmation without being stored. I tested a normal local form submission and a honeypot submission, then verified the database contained no test rows. I checked the main routes at 320px, 375px, 768px, 1024px, and 1440px; none had horizontal overflow. I also checked the site on my phone and found no bugs or broken layouts. Visible links and form controls were keyboard reachable, and the text contrast scan found no failures against WCAG AA text contrast thresholds. My real CV is now available from `/wian-brits-cv.docx`. No layout bug surfaced in these checks, so I have not claimed a layout bug fix. W35 and W36 changes are local and have not been deployed.
+
+### W36 SEO and profile-link progress
+
+The public pages now have page-specific titles, descriptions, canonical URLs, Open Graph metadata, and large social preview cards. The project already had a generated sitemap and a robots file; I verified the sitemap lists public pages without `/admin`, and robots disallows crawling `/admin`. My GitHub and [LinkedIn](https://www.linkedin.com/in/wian-brits-454b57453) profiles are linked from the Home and Contact pages. I ran Lighthouse against the local production build on 1 December 2026: Accessibility scored 100 and SEO scored 100. The [Lighthouse score screenshot](./docs/w36-lighthouse-scores.png) records that local result; these changes have not been deployed, so the scores still need to be checked against the live site. I still need to add the portfolio URL to my LinkedIn profile.
+
 ## Deployment
 
 This is a Next.js project deployed on Vercel. The latest production deployment is Ready, and `npm run lint` and `npm run build` have passed. Before I treat the site as my final portfolio, I still need to:
 
-1. Check the main pages on desktop and phone sizes.
-2. Replace draft content and verify project links and the final CV download.
+1. Deploy the W35 form and W36 SEO changes, then verify the live form, CV download, metadata, sitemap, robots, and Lighthouse scores.
+2. Add my portfolio URL to my LinkedIn profile.
+3. Replace draft content and verify project links.
 
 ## AI-use disclosure
 

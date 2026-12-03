@@ -21,12 +21,31 @@ export const metadata: Metadata = {
   },
   description:
     "The portfolio of Wian, a Junior Full-Stack Software Developer, featuring project work, skills, and contact details.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Wian | Junior Full-Stack Software Developer",
     description:
       "The portfolio of Wian, a Junior Full-Stack Software Developer.",
     type: "website",
     url: "https://wian-portfolio.vercel.app",
+    siteName: "Wian Portfolio",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Wian | Junior Full-Stack Software Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Wian | Junior Full-Stack Software Developer",
+    description:
+      "The portfolio of Wian, a Junior Full-Stack Software Developer.",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { skills } from "@/app/data/portfolio";
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Skills",
+  "Explore Wian's web development skills and evidence from portfolio projects.",
+  "/skills",
+);
 
 export default function SkillsPage() {
   return (

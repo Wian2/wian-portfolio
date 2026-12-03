@@ -1,4 +1,11 @@
 import Link from "next/link";
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "About",
+  "Learn about Wian, a Junior Full-Stack Software Developer focused on accessible, high-quality digital products.",
+  "/about",
+);
 
 export default function AboutPage() {
   return (
