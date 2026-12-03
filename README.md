@@ -156,9 +156,15 @@ The public pages have page-specific titles, descriptions, canonical URLs, Open G
 
 My live site is [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app), and my latest production Lighthouse scores are 100 for Accessibility and 100 for SEO. The most actionable issue I found was a Lighthouse warning that the theme toggle's static accessible name did not match its visible label. I removed the static `aria-label` so the visible “Light mode” or “Dark mode” text names the button, then reran Lighthouse and confirmed both scores were 100. I also provide the Lighthouse screenshot above as evidence.
 
+### W37 reflection and walkthrough
+
+My [portfolio walkthrough video](https://youtu.be/mgR62jfNUYI) introduces me, tours the site, presents the portfolio case study, and explains how Supabase Auth and row-level security are used.
+
+With another two weeks, I would first complete the remaining production checks for the Family Clinic Dashboard and update its case study with evidence I can safely share. I would continue the client marketing site through its mentor-reviewed design and accessibility checks without exposing private client details. I would also use feedback on this portfolio to improve the project evidence and make any remaining setup or usability issues clearer. I would keep the project descriptions limited to features and results I have personally verified.
+
 ## Deployment
 
-This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, W36 SEO/profile work, and the visitor-selectable dark/light theme are live. Dark mode is the default, and the selected theme is saved in the visitor's browser. The Projects page has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two clearly disclose incomplete or unverified work. The live case-study routes, theme persistence, primary public routes and assets, and production contact form have been checked. The production Lighthouse Accessibility and SEO categories both score 100. The W37 walkthrough is not recorded yet; the [timed recording outline](./docs/w37-walkthrough-outline.md) is preparation, not a substitute for the video.
+This is a Next.js project deployed on Vercel. The W33 projects integration, W35 contact form and CV, W36 SEO/profile work, and the visitor-selectable dark/light theme are live. Dark mode is the default, and the selected theme is saved in the visitor's browser. The Projects page has three published entries: My Portfolio, Family Clinic Dashboard, and Client Marketing Site. The latter two clearly disclose incomplete or unverified work. The live case-study routes, theme persistence, primary public routes and assets, and production contact form have been checked. The production Lighthouse Accessibility and SEO categories both score 100. The W37 walkthrough video is linked in the [W37 reflection](#w37-reflection-and-walkthrough); the [timed recording outline](./docs/w37-walkthrough-outline.md) is planning material.
 
 ## AI-use disclosure
 
