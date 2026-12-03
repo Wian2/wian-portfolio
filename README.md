@@ -115,7 +115,7 @@ I created a `projects` table for project details, links, images, publication sta
 
 ### W34 reflection
 
-I wrote my portfolio case study for potential employers and the people assessing my final project. I cut speculative sample projects and kept the project entries to work I can describe accurately, including limitations that remain unverified. My three entries and evidence-linked Skills page are live, but the entries do not yet have screenshots that satisfy the milestone's screenshot requirement. I will add appropriate screenshots when I have evidence approved and suitable for public use.
+My live site is [https://wian-portfolio.vercel.app](https://wian-portfolio.vercel.app). I wrote my portfolio case study for potential employers and the people assessing my final project. I cut speculative sample projects and kept the project entries to work I can describe accurately, including limitations that remain unverified. My three entries and evidence-linked Skills page are live, but the entries do not yet have screenshots that satisfy the milestone's screenshot requirement. I will add appropriate screenshots when I have evidence approved and suitable for public use.
 
 ### W35 contact form progress
 
